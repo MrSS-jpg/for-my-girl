@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person 🌸</title>
+    <style>
+        /* Soft, cute, floral-inspired background */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffeef2 0%, #fff5f7 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Cute container card */
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 40px 30px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(255, 182, 193, 0.4);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            backdrop-filter: blur(10px);
+            border: 2px solid #fff0f3;
+            z-index: 10;
+            position: relative;
+        }
+
+        /* Decorative flower emoji corners */
+        .card::before, .card::after {
+            font-size: 2rem;
+            position: absolute;
+        }
+        .card::before { content: "🌸"; top: -15px; left: -15px; }
+        .card::after { content: "🌷"; bottom: -15px; right: -15px; }
+
+        h1 {
+            color: #ff6584;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            transition: all 0.5s ease;
+        }
+
+        p {
+            color: #7d6b6f;
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+
+        /* Decorative flower elements inside */
+        .deco-flowers {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Cuteness animation */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* The Yes Button */
+        .btn-yes {
+            background: linear-gradient(45deg, #ff758c, #ff7eb3);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 117, 140, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 20px;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 20px rgba(255, 117, 140, 0.6);
+        }
+
+        .btn-yes:active {
+            transform: scale(0.98);
+        }
+
+        /* Hidden message styles */
+        .response-message {
+            display: none;
+            color: #ff477e;
+            font-size: 1.5rem;
+            font-weight: bold;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Falling hearts/flowers background effect */
+        .heart-flake {
+            position: absolute;
+            top: -10%;
+            font-size: 1.5rem;
+            animation: fall linear forwards;
+            z-index: 1;
+            user-select: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="deco-flowers">🌸 ✨ 🌷 ✨ 🌸</div>
+        
+        <div id="question-content">
+            <h1 id="main-heading">Do you miss me?</h1>
+            <button class="btn-yes" onclick="showLove()">Yes! 💕</button>
+        </div>
+
+        <div id="love-message" class="response-message">
+            <p>🌸 🌷 🌹 🌻 🌺</p>
+            awwhhhh i missed you so much too darling 🥺💖
+        </div>
+    </div>
+
+    <script>
+        function showLove() {
+            // Hide the question and button
+            document.getElementById('question-content').style.display = 'none';
+            
+            // Show the secret cute message
+            const message = document.getElementById('love-message');
+            message.style.display = 'block';
+
+            // Start dropping extra hearts/flowers to celebrate
+            setInterval(createFlowerFlake, 150);
+        }
+
+        // Cute background effect function
+        function createFlowerFlake() {
+            const items = ['🌸', '🌷', '💖', '✨', '💕', '🌹'];
+            const flake = document.createElement('div');
+            flake.classList.add('heart-flake');
+            flake.innerText = items[Math.floor(Math.random() * items.length)];
+            
+            flake.style.left = Math.random() * 100 + 'vw';
+            flake.style.animationDuration = Math.random() * 3 + 2 + 's';
+            flake.style.opacity = Math.random();
+            flake.style.fontSize = Math.random() * 1.5 + 1 + 'rem';
+            
+            document.body.appendChild(flake);
+            
+            // Clean up elements after they fall off screen
+            setTimeout(() => {
+                flake.remove();
+            }, 5000);
+        }
+    </script>
+</body>
+</html>
